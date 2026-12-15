@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-429-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4290",
+  "ontologySha256": "69bf2b774e0aff7b97e2c9f24f49b7a4f394626385de8a99c5f5cf4fae8ac6ee",
+  "ontologyMetadataSha256": "973e5ece810f4372c8976f7667c9b40b827bd4b7318a78f4ae58829e15b21ac5",
+  "sdkTreeSha256": "f62edee241b2f39c6053739fc8010b1dbc304e948c13d89fe95c6fa27053097b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "03296f02312d7bb8ca64a8235c95ec6b27757ac59995a53cfc3a146ba0ab9d0d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d6a2b0e8b9da03ad0b37b12778626e28be159cabafb65703de5baadf5ec06a97"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "51957921797a0d9cecdadf20da94828af0954bb71986a95498cb756cea689302"
+    },
+    {
+      "path": "sdk/ontology/actions/approveExcavationShoringPlan.ts",
+      "sha256": "f96b3947c0dc1ed0aec96f30b95e81348d13095636b8c3665c5a162b0e32db94"
+    },
+    {
+      "path": "sdk/ontology/actions/completeBuriedUtilitySurvey.ts",
+      "sha256": "e0da0e998bc01140a3b8b559616b07d3509e7ad458e1e738a203009b62384464"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCivilEngineeringProject.ts",
+      "sha256": "6ebb83318c474ad75bbee70674af2187993f4a81430b6f6cee2e14d2c258331a"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveSafetyConcern.ts",
+      "sha256": "4e3b268a86d1d87c322444bb71bef363ee4ed8be83ec53ddb1486e3bb69f75b7"
+    },
+    {
+      "path": "sdk/ontology/actions/submitGovernorProposal.ts",
+      "sha256": "c988947bf309021776baddf837e75db34c26cb8cc0aa5de4068a9123732eb5f0"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPermitRecord.ts",
+      "sha256": "41ca340aaedf87473904571112c7398939175f81f4a2b6e71d360e69278e0636"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ae9b6850c2760a4ac0ddd5fb1eba5c6ace0d3307900886b57c8e8cf86df7a6f2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8b1bd996cd2585aedff1e73a57484bed90ec24028ad6782904721198adb0d48c"
+    },
+    {
+      "path": "sdk/ontology/objects/BuriedUtilitySurvey.ts",
+      "sha256": "56e0ac8be63175ee4ebbd281f510b21efd6eba41103bbdd8cbd0d588eb426d9d"
+    },
+    {
+      "path": "sdk/ontology/objects/CivilEngineeringProject.ts",
+      "sha256": "b4547f076768ab715cb5b9cac8275a43f9f9c09e2ef319cc82bb6c420745abb3"
+    },
+    {
+      "path": "sdk/ontology/objects/ExcavationShoringPlan.ts",
+      "sha256": "88899386eb5770616f2664f11c2a1858083abfa76459485d94806703611dabec"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorProposal.ts",
+      "sha256": "5dcb62857fc6ac492ea18303da444e6d470a43ce8fd3e7651be06b375fcd567c"
+    },
+    {
+      "path": "sdk/ontology/objects/PermitRecord.ts",
+      "sha256": "9268cc8d196887318823fc2e34eff2764dac526b63f18e42ead019e4ec116119"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "8d48be7a72b663b364d7227ae1d2bb277401364697026125da8dd730abf0b626"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
