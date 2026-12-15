@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4290
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.othercivilengineeringops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4290")
+  (:iri-base "https://itonami.cloud/ns/other-civil-engineering-ops#")
+
+  (class :other-civil-engineering-ops/CivilEngineeringProject
+    (:extends [:kotoba/Resource])
+    (:implements [:other-civil-engineering-ops/DomainGovernedArtifact])
+    (:primary-key :other-civil-engineering-ops/entityId)
+    (:required [:other-civil-engineering-ops/entityId :other-civil-engineering-ops/projectName :other-civil-engineering-ops/isicCode :other-civil-engineering-ops/siteLocation :other-civil-engineering-ops/startDate :other-civil-engineering-ops/endDate :other-civil-engineering-ops/isActive])
+    (:invariant "No proposal may be approved unless all pre-work buried-utility surveys are complete, all excavation shoring plans are approved, all permits")
+    (:meaning "Closed-op-allowlist enforcement and hard-gate coordination authority for other-civil-engineering projects."))
+
+  (class :other-civil-engineering-ops/BuriedUtilitySurvey
+    (:extends [:kotoba/Resource])
+    (:implements [:other-civil-engineering-ops/DomainGovernedArtifact])
+    (:primary-key :other-civil-engineering-ops/entityId)
+    (:required [:other-civil-engineering-ops/entityId :other-civil-engineering-ops/surveyDate :other-civil-engineering-ops/utilityTypesDetected :other-civil-engineering-ops/depthOfExcavation :other-civil-engineering-ops/surveyComplete :other-civil-engineering-ops/surveyorName])
+    (:invariant "The advisor may only produce :propose effects and must never dispatch heavy-equipment or crew actions; all outputs require governor approval")
+    (:meaning "LLM-based proposal-only coordination advisor that generates schedule, flag, log, and notify proposals."))
+
+  (class :other-civil-engineering-ops/ExcavationShoringPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:other-civil-engineering-ops/DomainGovernedArtifact])
+    (:primary-key :other-civil-engineering-ops/entityId)
+    (:required [:other-civil-engineering-ops/entityId :other-civil-engineering-ops/trenchLength :other-civil-engineering-ops/trenchDepth :other-civil-engineering-ops/shoringMethod :other-civil-engineering-ops/planApproved :other-civil-engineering-ops/lastInspectionDate])
+    (:invariant "An excavation shoring plan cannot be approved unless the associated buried utility survey is marked complete and verified.")
+    (:meaning "Safety invariant ensuring no excavation proceeds without a completed and verified buried utility survey."))
+
+  (class :other-civil-engineering-ops/PermitRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:other-civil-engineering-ops/DomainGovernedArtifact])
+    (:primary-key :other-civil-engineering-ops/entityId)
+    (:required [:other-civil-engineering-ops/entityId :other-civil-engineering-ops/permitNumber :other-civil-engineering-ops/issuingAuthority :other-civil-engineering-ops/issueDate :other-civil-engineering-ops/expiryDate :other-civil-engineering-ops/isVerified])
+    (:invariant "No project may transition to active excavation status unless all associated excavation shoring plans are approved and their last inspection")
+    (:meaning "Safety invariant ensuring trenching and foundation excavation uses approved shoring methods."))
+
+  (class :other-civil-engineering-ops/GovernorProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:other-civil-engineering-ops/DomainGovernedArtifact])
+    (:primary-key :other-civil-engineering-ops/entityId)
+    (:required [:other-civil-engineering-ops/entityId :other-civil-engineering-ops/proposalType :other-civil-engineering-ops/proposalContent :other-civil-engineering-ops/submittedAt :other-civil-engineering-ops/governorDecision :other-civil-engineering-ops/isResolved])
+    (:invariant "All action effects are limited to :propose, :schedule, :flag, :log, and :notify; no action may directly control equipment or sign off struct")
+    (:meaning "Governance constraint that this actor holds no heavy-equipment-control or structural-completion-sign-off authority."))
+
+  (class :other-civil-engineering-ops/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:other-civil-engineering-ops/DomainGovernedArtifact])
+    (:primary-key :other-civil-engineering-ops/entityId)
+    (:required [:other-civil-engineering-ops/entityId :other-civil-engineering-ops/concernType :other-civil-engineering-ops/severity :other-civil-engineering-ops/reportedAt :other-civil-engineering-ops/isResolved :other-civil-engineering-ops/resolvedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An unresolved safety concern (buried-utility-strike hazard, excavation-collapse risk, or other hazard) that acts as a hard-gate blocking further work."))
+
+  (relation :other-civil-engineering-ops/projectHasSurvey
+    (:from :other-civil-engineering-ops/CivilEngineeringProject)
+    (:to :other-civil-engineering-ops/BuriedUtilitySurvey)
+    (:foreign-key :other-civil-engineering-ops/entityId))
+
+  (relation :other-civil-engineering-ops/projectHasShoringPlan
+    (:from :other-civil-engineering-ops/CivilEngineeringProject)
+    (:to :other-civil-engineering-ops/ExcavationShoringPlan)
+    (:foreign-key :other-civil-engineering-ops/entityId))
+
+  (relation :other-civil-engineering-ops/projectHasPermit
+    (:from :other-civil-engineering-ops/CivilEngineeringProject)
+    (:to :other-civil-engineering-ops/PermitRecord)
+    (:foreign-key :other-civil-engineering-ops/entityId))
+
+  (relation :other-civil-engineering-ops/projectHasProposal
+    (:from :other-civil-engineering-ops/CivilEngineeringProject)
+    (:to :other-civil-engineering-ops/GovernorProposal)
+    (:foreign-key :other-civil-engineering-ops/entityId))
+
+  (relation :other-civil-engineering-ops/projectHasSafetyConcern
+    (:from :other-civil-engineering-ops/CivilEngineeringProject)
+    (:to :other-civil-engineering-ops/SafetyConcern)
+    (:foreign-key :other-civil-engineering-ops/entityId))
+
+  (action :other-civil-engineering-ops/register-civil-engineering-project
+    (:target :other-civil-engineering-ops/CivilEngineeringProject)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new ISIC Rev.5 4290 other-civil-engineering project coordination record."))
+
+  (action :other-civil-engineering-ops/complete-buried-utility-survey
+    (:target :other-civil-engineering-ops/BuriedUtilitySurvey)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a buried utility survey as complete and verified, clearing the pre-work survey hard-gate."))
+
+  (action :other-civil-engineering-ops/approve-excavation-shoring-plan
+    (:target :other-civil-engineering-ops/ExcavationShoringPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve an excavation shoring plan after site supervisor review, enabling excavation work to proceed."))
+
+  (action :other-civil-engineering-ops/verify-permit-record
+    (:target :other-civil-engineering-ops/PermitRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify a site permit against the issuing authority records, satisfying the permit-verification hard-gate."))
+
+  (action :other-civil-engineering-ops/resolve-safety-concern
+    (:target :other-civil-engineering-ops/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an unresolved safety concern as resolved, removing the hard-gate that blocks further coordination actions."))
+
+  (action :other-civil-engineering-ops/submit-governor-proposal
+    (:target :other-civil-engineering-ops/GovernorProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a proposal-only coordination action from the Civil Works Advisor for governor review."))
+
+)
