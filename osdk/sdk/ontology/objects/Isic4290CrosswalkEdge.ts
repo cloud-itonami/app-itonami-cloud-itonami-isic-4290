@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CivilEngineeringProject } from './CivilEngineeringProject.js';
+import type { Isic4290ConceptNode } from './Isic4290ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExcavationShoringPlan {
+export namespace Isic4290CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastInspectionDate'
-    | 'planApproved'
-    | 'shoringMethod'
-    | 'trenchDepth'
-    | 'trenchLength'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<CivilEngineeringProject>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4290ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace ExcavationShoringPlan {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ExcavationShoringPlan {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionDate'
+     *   display name: 'MappingRelation'
      */
-    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoringMethod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shoringMethod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrenchDepth'
+     *   display name: 'TargetConceptCode'
      */
-    readonly trenchDepth: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrenchLength'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly trenchLength: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ExcavationShoringPlan {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExcavationShoringPlan, ExcavationShoringPlan.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4290CrosswalkEdge, Isic4290CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExcavationShoringPlan.Props = keyof ExcavationShoringPlan.Props,
-  > = $Osdk.Instance<ExcavationShoringPlan, OPTIONS, K>;
+    K extends keyof Isic4290CrosswalkEdge.Props = keyof Isic4290CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4290CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExcavationShoringPlan.Props = keyof ExcavationShoringPlan.Props,
+    K extends keyof Isic4290CrosswalkEdge.Props = keyof Isic4290CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExcavationShoringPlan extends $ObjectTypeDefinition {
+export interface Isic4290CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExcavationShoringPlan';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4290CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExcavationShoringPlan.ObjectSet;
-    props: ExcavationShoringPlan.Props;
-    linksType: ExcavationShoringPlan.Links;
-    strictProps: ExcavationShoringPlan.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ExcavationShoringPlan';
-    description: 'Shoring and trenching safety plan for excavation-collapse hazard mitigation during pipeline, foundation, or tower excavation work.';
-    displayName: 'Excavation Shoring Plan';
+    objectSet: Isic4290CrosswalkEdge.ObjectSet;
+    props: Isic4290CrosswalkEdge.Props;
+    linksType: Isic4290CrosswalkEdge.Links;
+    strictProps: Isic4290CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4290CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4290 concepts to external registries.';
+    displayName: 'ISIC-4290 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface ExcavationShoringPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<CivilEngineeringProject, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4290ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface ExcavationShoringPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ExcavationShoringPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionDate'
+       *   display name: 'MappingRelation'
        */
-      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      planApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoringMethod'
+       *   display name: 'RepositoryAnchorId'
        */
-      shoringMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrenchDepth'
+       *   display name: 'TargetConceptCode'
        */
-      trenchDepth: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrenchLength'
+       *   display name: 'TargetSchemeCode'
        */
-      trenchLength: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ExcavationShoringPlan extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ExcavationShoringPlan';
+    rid: 'ri.Isic4290CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExcavationShoringPlan = {
+export const Isic4290CrosswalkEdge = {
   type: 'object',
-  apiName: 'ExcavationShoringPlan',
+  apiName: 'Isic4290CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExcavationShoringPlan',
+    rid: 'ri.Isic4290CrosswalkEdge',
   },
-} satisfies ExcavationShoringPlan & { internalDoNotUseMetadata: { rid: string } } as ExcavationShoringPlan;
+} satisfies Isic4290CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4290CrosswalkEdge;
